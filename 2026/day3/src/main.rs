@@ -41,6 +41,9 @@ fn main() {
     let p1_time = start.elapsed();
     println!("Part 1 ans: {}", p1_squares);
 
+    // would have been much more efficient to check the input for '#'
+    // at the location each time, rather than searching through all 
+    // the points for the one you want each time - nevermind
     let mut p2_squares: u32 = 0;
     for p in &points {
         for d1 in 1..=min(n_col-p.0, n_col-p.1) {
