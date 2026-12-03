@@ -32,19 +32,21 @@ fn main() {
     println!("Part 1: {}", ans1);
 
 
-    let counts = input.chars().collect::<Counter<_>>();
-    let dist_p2: usize = counts
-    .iter()
-    // because the input has at least one of each character then
-    // we can just assume it goes 6 spaces for each character, less
-    // one for the move to the next character
-    .map(|c| {6*c.1 - 1})
-    .sum();
+    // There is a loop round of six for every move
+    // less one for each transition to the next colour
+    // even if a colour is missing because it just counts
+    // zero loops. However once it gets to the furthest
+    // colour it stops so find the number of hops to the
+    // furthest colour to subtract from the total number
+    // of colours * 6.
+    let hops_to_end = if input.contains('o') {5}
+    else if input.contains('y') {4}
+    else if input.contains('g') {3}
+    else if input.contains('b') {2}
+    else if input.contains('v') {1}
+    else {0};
 
-    println!("Part 2: {}", dist_p2);
-
-    // alternatively, an even quicker way for part 2:
-    println!("Part 2 quicker: {}", input.len() * 6 - 5);
+    println!("Part 2: {}", input.len() * 6 - hops_to_end);
 
 }
 
