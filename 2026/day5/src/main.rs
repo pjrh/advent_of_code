@@ -15,12 +15,9 @@ fn main() {
             .map(|_| input.split(' ').collect::<Vec<_>>())
             .multi_cartesian_product()
             .for_each(|permutation: Vec<&str>| {
-                //println!("{:?}", permutation);
-                //current_num = buttons_press(permutation, 0);
                 permutation.into_iter().for_each(|button| {
                     current_num = button_press(button, current_num);
                 });
-                //println!("{}", current_num);
                 numbers_reached.insert(current_num);
             });
     });
@@ -45,22 +42,6 @@ fn main() {
     let total_time = start.elapsed();
     println!("Total time: {:?}", total_time);
 }
-
-// fn possible_values(available_buttons: Vec<&str>, current_num: u32, presses_left: usize) -> u32 {
-
-//         available_buttons.combination(presses_left).for_each(|mut group| {
-//         group.permutation().for_each(|permutation| {
-//             println!("{:?}", permutation);
-//             permutation.into_iter().for_each(|button| {
-//                 return possible_values(available_buttons, button_press(button, current_num), presses_left - 1);
-//             })
-
-//         });
-//     });
-
-//     0
-
-// }
 
 fn button_press(button: &str, current_num: u32) -> u32 {
     let new_num: u32 = match button {
@@ -92,6 +73,3 @@ fn button_press(button: &str, current_num: u32) -> u32 {
     new_num
 }
 
-// fn instructions_needed(barcode: &str) -> usize {
-
-// }
