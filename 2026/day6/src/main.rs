@@ -98,7 +98,6 @@ fn main() {
     }
 
     println!("Part 1 ans: {:?}", layers.last().unwrap());
-    let total_time = start.elapsed();
 
     let mut coords: HashMap<usize, Point> = HashMap::new();
     let mut next_coord = Point::new(1, 1);
@@ -192,5 +191,6 @@ fn main() {
 
     // at this point I worked out the coordinate by hand...
 
+    let total_time = start.elapsed();
     println!("Total time: {:?}", total_time);
 }
