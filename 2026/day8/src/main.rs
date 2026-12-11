@@ -48,8 +48,9 @@ fn main() {
     let parts: Vec<&str> = binding.split([':', '\n']).collect();
 
     let seed = parts[1];
-    let password_start: u32 = parts[3].parse().unwrap();
-    let password_len: u32 = parts[5].parse().unwrap();
+    let password_start: u64 = parts[3].parse::<u64>().unwrap() + 100000000000000u64;
+    let password_start: u64 = 13438;
+    let password_len: u64 = parts[5].parse().unwrap();
 
     let mut extended_seed = BigUint::ZERO;
     for n in 1..=seed.len() {
@@ -58,10 +59,11 @@ fn main() {
     }
     extended_seed = reverse_num(&extended_seed);
     println!("{}", extended_seed);
+    
 
-    let mut extended_seed_len: u32 = seed.len().try_into().unwrap();
+    let mut extended_seed_len: u64 = seed.len().try_into().unwrap();
     let mut n: u32 = 1;
-    while extended_seed_len - n < password_start + password_len {
+    while extended_seed_len - TryInto::<u64>::try_into(n).unwrap() < password_start + password_len {
         extended_seed = concat_digits(
             &extended_seed,
             &reverse_num(&first_n_digits(&extended_seed, n)),
@@ -74,11 +76,11 @@ fn main() {
             n,
             n,
             2 * n - 1,
-            extended_seed_len - n,
-            extended_seed_len
+            extended_seed_len - TryInto::<u64>::try_into(n).unwrap(),
+            extended_seed_len - 1
         );
         n += 1;
-        extended_seed_len += n;
+        extended_seed_len += TryInto::<u64>::try_into(n).unwrap();
     }
 
     // let test = BigUint::from(12345u32);
@@ -92,21 +94,21 @@ fn main() {
     // println!("Part 1 ans: {:?}", concat_digits(&test, &test2));
 
     let p1_ans_num = first_n_digits(
-        &remove_first_digits(&extended_seed, password_start - n),
-        password_len,
+        &remove_first_digits(&extended_seed, TryInto::<u32>::try_into(password_start).unwrap() - n),
+        password_len.try_into().unwrap(),
     );
     let p1_ans = p1_ans_num.to_string();
 
-    // let password: String = p1_ans
-    //     .chars()
-    //     .map(|c| {
-    //         seed.chars()
-    //             .nth(c.to_string().parse::<usize>().unwrap())
-    //             .unwrap()
-    //     })
-    //     .collect::<String>();
+    let password: String = p1_ans
+        .chars()
+        .map(|c| {
+            seed.chars()
+                .nth(c.to_string().parse::<usize>().unwrap()-1)
+                .unwrap()
+        })
+        .collect::<String>();
 
-     println!("Part 1 ans: {:?}", p1_ans);
+    println!("Part 1 ans: {:?}", password);
 
     //  println!("Part 1 ans: {:?}", seed);
     //  println!("Part 1 ans: {:?}", password_start);
